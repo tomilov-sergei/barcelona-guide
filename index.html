@@ -1,105 +1,256 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Барселона: мини‑гайд по логам</title>
-<style>
-:root{--bg:#0b0c10;--card:rgba(255,255,255,.06);--text:rgba(255,255,255,.92);--muted:rgba(255,255,255,.66);--line:rgba(255,255,255,.12);--radius:16px;--max:1080px}
-body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text)}
-.wrap{max-width:var(--max);margin:0 auto;padding:24px 16px}
-h1{margin:0 0 8px;font-size:22px}
-.p{margin:0 0 18px;color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.05));border:1px solid var(--line);border-radius:var(--radius);padding:14px;min-height:140px}
-.name{margin:0;font-size:16px}
-.meta{margin:8px 0 10px;color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;gap:6px}
-.tag{border:1px solid var(--line);padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.04)}
-.note{margin:0;color:var(--text);font-size:13px}
-.addr{margin:8px 0 12px;color:var(--muted);font-size:12px}
-.link{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--text);border:1px solid var(--line);padding:8px 10px;border-radius:12px;text-decoration:none;background:rgba(255,255,255,.03)}
-@media(prefers-color-scheme:light){:root{--bg:#f6f7fb;--card:rgba(0,0,0,.045);--text:rgba(0,0,0,.88);--muted:rgba(0,0,0,.58);--line:rgba(0,0,0,.12)}.card{background:rgba(0,0,0,.03)}.tag{background:rgba(0,0,0,.02)}.link{background:rgba(0,0,0,.02)}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Барселона — мини‑гайд</title>
+  <meta name="description" content="Короткий гайд по интересным местам Барселоны: еда, прогулки, культура, магазины." />
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.085);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.66);
+      --line: rgba(255,255,255,.12);
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+      --chip: rgba(255,255,255,.08);
+      --chipOn: rgba(255,255,255,.16);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f6f7fb;
+        --card: rgba(0,0,0,.045);
+        --card2: rgba(0,0,0,.065);
+        --text: rgba(0,0,0,.88);
+        --muted: rgba(0,0,0,.58);
+        --line: rgba(0,0,0,.12);
+        --shadow: 0 18px 60px rgba(0,0,0,.10);
+        --chip: rgba(0,0,0,.05);
+        --chipOn: rgba(0,0,0,.10);
+      }
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.35;
+    }
+    a{ color: inherit; text-decoration: none; }
+    .wrap{ max-width: 1100px; margin: 0 auto; padding: 28px 18px 40px; }
+    header{ display:flex; flex-direction:column; gap:12px; padding: 6px 0 18px; }
+    h1{ margin:0; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -0.02em; }
+    .subtitle{ margin:0; color: var(--muted); font-size: 14px; }
+
+    .topbar{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    .searchRow{ width: min(520px, 100%); display:flex; gap:10px; align-items:center; }
+    .search{ flex:1; display:flex; align-items:center; gap:10px; padding: 12px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+    .search input{ border:0; outline:0; background:transparent; color:var(--text); width: 100%; font-size: 14px; }
+    .search svg{ flex:0 0 auto; opacity:.72; }
+    .btn{ padding: 12px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor:pointer; box-shadow: var(--shadow); font-size: 13px; }
+    .chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-start; }
+    .chip{ padding: 8px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--muted); cursor:pointer; font-size: 12px; }
+    .chip[data-on="true"]{ background: var(--chipOn); color: var(--text); border-color: rgba(255,255,255,.18); }
+    @media (prefers-color-scheme: light){ .chip[data-on="true"]{ border-color: rgba(0,0,0,.18); } }
+
+    .grid{ display:grid; grid-template-columns: repeat(12, 1fr); gap: 14px; margin-top: 10px; }
+    .card{ grid-column: span 6; padding: 18px; border-radius: var(--radius); background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); box-shadow: var(--shadow); position: relative; overflow:hidden; min-height: 170px; display:flex; flex-direction:column; gap:12px; }
+    @media (max-width: 980px){ .card{ grid-column: span 12; } }
+    .name{ margin:0; font-size: 18px; letter-spacing: -0.01em; }
+    .meta{ display:flex; flex-wrap:wrap; gap:6px; margin-top: 6px; }
+    .tag{ font-size: 11px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.04); }
+    @media (prefers-color-scheme: light){ .tag{ background: rgba(0,0,0,.03); } }
+    .note{ margin:0; color: var(--text); font-size: 14px; }
+    .addr{ margin:0; color: var(--muted); font-size: 12px; }
+
+    .map{ margin-top: 2px; border-radius: 14px; border: 1px solid var(--line); overflow:hidden; background: #b35353; }
+    .map iframe{ width: 100%; height: 140px; border: 0; display:block; }
+
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:auto; }
+    .link{ display:inline-flex; align-items:center; gap:8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text); font-size: 13px; }
+    @media (prefers-color-scheme: light){ .link{ background: rgba(0,0,0,.03); } }
+
+    .empty{ display:none; margin-top: 18px; padding: 18px; border-radius: var(--radius); border: 1px dashed var(--line); color: var(--muted); }
+    .hint{ margin-top: 16px; color: var(--muted); font-size: 12px; }
+    .kbd{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 11px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: rgba(255,255,255,.04); color: var(--muted); }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Барселона: гайд с карточками</h1>
-  <p class="p">Сделано по логам чата. Всё в одном файле: открываешь — готово.</p>
-  <section class="grid">
+  <div class="wrap">
+    <header>
+      <h1>Барселона — гайд по логам чата</h1>
+      <p class="subtitle">Карточки мест с мини‑картой (чтобы сразу понимать, где это).</p>
 
-    <article class="card">
-      <h2 class="name">Viblioteca — бар вина и сыров</h2>
-      <div class="meta"><span class="tag">еда</span><span class="tag">вино/сыры</span><span class="tag">Gràcia</span></div>
-      <p class="note">«Вино и сыры, тут всё хорошо»</p>
-      <p class="addr">Carrer de les Guilleries, 10, 08012 Barcelona</p>
-      <a class="link" href="https://maps.app.goo.gl/eyaHtcQ2c3aNsjvb7?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a>
-    </article>
+      <div class="topbar">
+        <div class="searchRow">
+          <div class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.3-4.3m1.8-5.2a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="q" type="search" placeholder="Поиск: кофе, парк, музей…" autocomplete="off" />
+          </div>
+          <button class="btn" id="clearBtn" type="button" title="Сбросить фильтры и поиск">Сброс</button>
+        </div>
 
-    <article class="card">
-      <h2 class="name">Mirador 2 (Turó del Putxet)</h2>
-      <div class="meta"><span class="tag">парк/виды</span><span class="tag">любимый</span></div>
-      <p class="note">«Этот парк люблю больше других»</p>
-      <p class="addr">Turó del Putxet, 08023 Barcelona</p>
-      <a class="link" href="https://maps.app.goo.gl/2w9HNXgpXc4NytLH9?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a>
-    </article>
+        <div class="chips" aria-label="Фильтры категорий">
+          <span class="chip" data-cat="all" data-on="true">Все</span>
+          <span class="chip" data-cat="food" data-on="false">Еда/напитки</span>
+          <span class="chip" data-cat="walk" data-on="false">Прогулка</span>
+          <span class="chip" data-cat="park" data-on="false">Парк/виды</span>
+          <span class="chip" data-cat="culture" data-on="false">Культура</span>
+          <span class="chip" data-cat="shop" data-on="false">Магазины</span>
+        </div>
+      </div>
+    </header>
 
-    <article class="card">
-      <h2 class="name">Gran Teatre del Liceu</h2>
-      <div class="meta"><span class="tag">культура</span><span class="tag">театр</span></div>
-      <p class="note">«Классный театр, там светильники в виде смайликов»</p>
-      <p class="addr">La Rambla, 51–59, 08002 Barcelona</p>
-      <a class="link" href="https://maps.app.goo.gl/YBwnsthNrFH4xKYb7?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a>
-    </article>
+    <main>
+      <section class="grid" id="grid">
 
-    <article class="card">
-      <h2 class="name">All Yours — магазин (beauty)</h2>
-      <div class="meta"><span class="tag">магазин</span><span class="tag">понравился</span></div>
-      <p class="note">«Нравится этот магазин»</p>
-      <p class="addr">Carrer del Consell de Cent, 308, 08007 Barcelona</p>
-      <a class="link" href="https://maps.app.goo.gl/5TtMmUAxBPapA7yQ6?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a>
-    </article>
+        <article class="card" data-cat="food">
+          <h2 class="name">Viblioteca — bar de vins i formatges</h2>
+          <div class="meta"><span class="tag">еда/напитки</span><span class="tag">вино & сыры</span><span class="tag">Gràcia</span></div>
+          <p class="note">«Вино и сыры, тут всё хорошо»</p>
+          <p class="addr">Carrer de les Guilleries, 10, 08012 Barcelona</p>
+          <div class="map"><iframe src="https://www.google.com/maps?q=Carrer%20de%20les%20Guilleries%2C%2010%2C%2008012%20Barcelona&output=embed" loading="lazy"></iframe></div>
+          <div class="actions"><a class="link" href="https://maps.app.goo.gl/eyaHtcQ2c3aNsjvb7?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a></div>
+        </article>
 
-    <article class="card">
-      <h2 class="name">Nudes | Francesc Macià</h2>
-      <div class="meta"><span class="tag">кофе</span><span class="tag">по пути</span></div>
-      <p class="note">«Вкусный кофе по пути куда‑то»</p>
-      <p class="addr">Carrer de Calvet, 1, 08021 Barcelona</p>
-      <a class="link" href="https://maps.app.goo.gl/BQC1SvJR7mHZhqsv7?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a>
-    </article>
+        <article class="card" data-cat="park">
+          <h2 class="name">Mirador 2 — Turó del Putxet</h2>
+          <div class="meta"><span class="tag">парк/виды</span><span class="tag">смотровая</span><span class="tag">Putxet</span></div>
+          <p class="note">«Этот парк люблю больше других»</p>
+          <p class="addr">Turó del Putxet, 08023 Barcelona</p>
+          <div class="map"><iframe src="https://www.google.com/maps?q=Tur%C3%B3%20del%20Putxet%2C%2008023%20Barcelona&output=embed" loading="lazy"></iframe></div>
+          <div class="actions"><a class="link" href="https://maps.app.goo.gl/2w9HNXgpXc4NytLH9?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a></div>
+        </article>
 
-    <article class="card">
-      <h2 class="name">Museu del Disseny (Design Museum)</h2>
-      <div class="meta"><span class="tag">культура</span><span class="tag">дизайн</span></div>
-      <p class="note">«Возле тебя музей дизайна»</p>
-      <p class="addr">Plaça de les Glòries Catalanes, 38, 08018 Barcelona</p>
-      <a class="link" href="https://maps.app.goo.gl/ceVb28sD2cZMuTXQ6?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a>
-    </article>
+        <article class="card" data-cat="culture">
+          <h2 class="name">Gran Teatre del Liceu</h2>
+          <div class="meta"><span class="tag">культура</span><span class="tag">театр</span><span class="tag">La Rambla</span></div>
+          <p class="note">«Классный театр, там светильники в виде смайликов»</p>
+          <p class="addr">La Rambla, 51–59, 08002 Barcelona</p>
+          <div class="map"><iframe src="https://www.google.com/maps?q=La%20Rambla%2051%2059%2008002%20Barcelona&output=embed" loading="lazy"></iframe></div>
+          <div class="actions"><a class="link" href="https://maps.app.goo.gl/YBwnsthNrFH4xKYb7?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a></div>
+        </article>
 
-    <article class="card">
-      <h2 class="name">Parc de les Glòries</h2>
-      <div class="meta"><span class="tag">прогулка</span><span class="tag">пешая</span></div>
-      <p class="note">«Классная пешеходная площадь, можно читать на лавочке»</p>
-      <p class="addr">Plaça de les Glòries Catalanes, 10, 08013 Barcelona</p>
-      <a class="link" href="https://maps.app.goo.gl/owAWYwZPfVUR2u58A?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a>
-    </article>
+        <article class="card" data-cat="shop">
+          <h2 class="name">All Yours — Natural & Clean Beauty Store</h2>
+          <div class="meta"><span class="tag">магазины</span><span class="tag">beauty</span><span class="tag">Eixample</span></div>
+          <p class="note">«Нравится этот магазин»</p>
+          <p class="addr">Carrer del Consell de Cent, 308, 08007 Barcelona</p>
+          <div class="map"><iframe src="https://www.google.com/maps?q=Carrer%20del%20Consell%20de%20Cent%20308%2008007%20Barcelona&output=embed" loading="lazy"></iframe></div>
+          <div class="actions"><a class="link" href="https://maps.app.goo.gl/5TtMmUAxBPapA7yQ6?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a></div>
+        </article>
 
-    <article class="card">
-      <h2 class="name">Avinguda Diagonal</h2>
-      <div class="meta"><span class="tag">прогулка</span><span class="tag">в центр</span></div>
-      <p class="note">«По этой диагональной улице хорошо гулять в центр»</p>
-      <p class="addr">Av. Diagonal, Eixample</p>
-      <a class="link" href="https://maps.app.goo.gl/gmnwkdiYF5eSa7MK6?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a>
-    </article>
+        <article class="card" data-cat="food">
+          <h2 class="name">Nudes | Francesc Macià</h2>
+          <div class="meta"><span class="tag">кофе</span><span class="tag">по пути</span><span class="tag">Sarrià‑Sant Gervasi</span></div>
+          <p class="note">«Вкусный кофе по пути куда‑то»</p>
+          <p class="addr">Carrer de Calvet, 1, 08021 Barcelona</p>
+          <div class="map"><iframe src="https://www.google.com/maps?q=Carrer%20de%20Calvet%201%2008021%20Barcelona&output=embed" loading="lazy"></iframe></div>
+          <div class="actions"><a class="link" href="https://maps.app.goo.gl/BQC1SvJR7mHZhqsv7?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a></div>
+        </article>
 
-    <article class="card">
-      <h2 class="name">Марина у моря — Moll de Gregal</h2>
-      <div class="meta"><span class="tag">прогулка</span><span class="tag">море</span></div>
-      <p class="note">«Погулять вдоль моря: классная приятная марина рядом с нами»</p>
-      <p class="addr">Moll de Gregal, 12, 08005 Barcelona</p>
-      <a class="link" href="https://maps.app.goo.gl/7rF9HoJJwaHKuUib9?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a>
-    </article>
+        <article class="card" data-cat="culture">
+          <h2 class="name">Museu del Disseny (Design Museum)</h2>
+          <div class="meta"><span class="tag">культура</span><span class="tag">дизайн</span><span class="tag">Glòries</span></div>
+          <p class="note">«Возле тебя музей дизайна»</p>
+          <p class="addr">Plaça de les Glòries Catalanes, 38, 08018 Barcelona</p>
+          <div class="map"><iframe src="https://www.google.com/maps?q=Pla%C3%A7a%20de%20les%20Gl%C3%B2ries%20Catalanes%2038%2008018%20Barcelona&output=embed" loading="lazy"></iframe></div>
+          <div class="actions"><a class="link" href="https://maps.app.goo.gl/ceVb28sD2cZMuTXQ6?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a></div>
+        </article>
 
-  </section>
-</div>
+        <article class="card" data-cat="walk">
+          <h2 class="name">Parc de les Glòries</h2>
+          <div class="meta"><span class="tag">прогулка</span><span class="tag">пешая</span><span class="tag">Glòries</span></div>
+          <p class="note">«Классная пешеходная площадь, можно читать на лавочке»</p>
+          <p class="addr">Plaça de les Glòries Catalanes, 10, 08013 Barcelona</p>
+          <div class="map"><iframe src="https://www.google.com/maps?q=Pla%C3%A7a%20de%20les%20Gl%C3%B2ries%20Catalanes%2010%2008013%20Barcelona&output=embed" loading="lazy"></iframe></div>
+          <div class="actions"><a class="link" href="https://maps.app.goo.gl/owAWYwZPfVUR2u58A?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a></div>
+        </article>
+
+        <article class="card" data-cat="walk">
+          <h2 class="name">Avinguda Diagonal</h2>
+          <div class="meta"><span class="tag">прогулка</span><span class="tag">маршрут</span><span class="tag">Eixample</span></div>
+          <p class="note">«По этой диагональной улице хорошо гулять в центр»</p>
+          <p class="addr">Av. Diagonal, Eixample</p>
+          <div class="map"><iframe src="https://www.google.com/maps?q=Av.%20Diagonal%20Barcelona&output=embed" loading="lazy"></iframe></div>
+          <div class="actions"><a class="link" href="https://maps.app.goo.gl/gmnwkdiYF5eSa7MK6?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a></div>
+        </article>
+
+        <article class="card" data-cat="walk">
+          <h2 class="name">Марина у моря — Moll de Gregal</h2>
+          <div class="meta"><span class="tag">прогулка</span><span class="tag">море</span><span class="tag">Sant Martí</span></div>
+          <p class="note">«Погулять вдоль моря: классная приятная марина рядом с нами»</p>
+          <p class="addr">Moll de Gregal, 12, 08005 Barcelona</p>
+          <div class="map"><iframe src="https://www.google.com/maps?q=Moll%20de%20Gregal%2012%2008005%20Barcelona&output=embed" loading="lazy"></iframe></div>
+          <div class="actions"><a class="link" href="https://maps.app.goo.gl/7rF9HoJJwaHKuUib9?g_st=ic" target="_blank" rel="noopener">Открыть в Google Maps ↗</a></div>
+        </article>
+
+      </section>
+
+      <div class="empty" id="empty">
+        Ничего не найдено. Попробуй другой запрос или сбрось фильтры.
+        <div class="hint" style="margin-top:10px;">Подсказка: нажми <span class="kbd">Esc</span>, чтобы очистить поиск.</div>
+      </div>
+
+      <p class="hint">
+        Фильтры + поиск по любым словам (название, заметка, район, адрес). <span class="kbd">Esc</span> — очистить строку поиска.
+      </p>
+    </main>
+  </div>
+
+  <script>
+    const q = document.getElementById('q');
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const empty = document.getElementById('empty');
+    const clearBtn = document.getElementById('clearBtn');
+    let activeCat = 'all';
+
+    function normalize(s){
+      return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    }
+
+    function apply(){
+      const needle = normalize(q.value);
+      let shown = 0;
+      cards.forEach(card => {
+        const catOk = (activeCat === 'all') || (card.dataset.cat === activeCat);
+        const text = normalize(card.innerText);
+        const searchOk = !needle || text.includes(needle);
+        const on = catOk && searchOk;
+        card.style.display = on ? '' : 'none';
+        if (on) shown++;
+      });
+      empty.style.display = shown ? 'none' : 'block';
+    }
+
+    chips.forEach(c => c.addEventListener('click', () => {
+      activeCat = c.dataset.cat;
+      chips.forEach(x => x.dataset.on = (x === c) ? 'true' : 'false');
+      apply();
+    }));
+
+    q.addEventListener('input', apply);
+
+    clearBtn.addEventListener('click', () => {
+      q.value = '';
+      activeCat = 'all';
+      chips.forEach(x => x.dataset.on = (x.dataset.cat === 'all') ? 'true' : 'false');
+      apply();
+      q.focus();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape'){
+        q.value = '';
+        apply();
+      }
+    });
+
+    apply();
+  </script>
 </body>
 </html>
